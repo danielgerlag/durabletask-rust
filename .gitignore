@@ -1,0 +1,4 @@
+/target/
+/.audit/artifacts/
+/.audit/*.log
+.DS_Store

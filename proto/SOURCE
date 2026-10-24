@@ -1,0 +1,4 @@
+Repository: https://github.com/microsoft/durabletask-protobuf
+Commit: 3145f9337fca9de57d2f89a6ff6f07150d34f1c2
+Path: protos/orchestrator_service.proto
+License: MIT

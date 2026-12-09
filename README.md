@@ -102,6 +102,7 @@ distinguish a completed workflow from a failed, canceled, or terminated one.
 ## Documentation
 
 - [Runtime and replay](docs/runtime.md) explains how workflows resume, why work can repeat, and how entity state is saved.
+- [Formal models and conformance](docs/formal-model.md) describes the bounded TLA+ models, Rust replay conformance checks, and how to run them.
 - [Compatibility and limits](docs/compatibility.md) lists supported features, management methods, and service restrictions.
 - [Connect to Azure](docs/azure.md) describes credentials, TLS, and task-hub configuration.
 - `cargo doc --all-features --open` generates the API reference.

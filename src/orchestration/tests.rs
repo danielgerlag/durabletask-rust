@@ -14,6 +14,8 @@ use proto::{
     send_entity_message_action::EntityMessageType as EntityMessage,
 };
 
+mod conformance;
+
 fn time(seconds: i64) -> DateTime<Utc> {
     DateTime::from_timestamp(1_700_000_000 + seconds, 0).unwrap()
 }

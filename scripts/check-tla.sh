@@ -7,12 +7,10 @@ if ! command -v java >/dev/null; then
     exit 1
 fi
 
-version=1.8.0
 checksum=28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b
 output="$(pwd)/target/tla"
-jar="$output/tla2tools-$version.jar"
+jar="$(pwd)/tools/tla/tla2tools-1.8.0.jar"
 mkdir -p "$output"
-trap 'rm -f -- "$jar.part"' EXIT
 
 verify_checksum() {
     local file=$1
@@ -23,15 +21,7 @@ verify_checksum() {
     fi
 }
 
-if [ ! -f "$jar" ]; then
-    curl --fail --location --silent --show-error --retry 3 \
-        "https://github.com/tlaplus/tlaplus/releases/download/v$version/tla2tools.jar" \
-        --output "$jar.part"
-    verify_checksum "$jar.part"
-    mv "$jar.part" "$jar"
-else
-    verify_checksum "$jar"
-fi
+verify_checksum "$jar"
 
 cd specs
 run_tlc() {

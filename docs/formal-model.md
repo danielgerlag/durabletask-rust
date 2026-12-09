@@ -8,20 +8,34 @@ Neither model is a proof of the complete Rust implementation or scheduler.
 
 ## Run the checks
 
-Install Java 17 or newer, Rust 1.88 or newer, `protoc`, Bash, curl, and either
+Install Java 17 or newer, Rust 1.88 or newer, `protoc`, Bash, and either
 `sha256sum` or `shasum`, then run from the repository root:
 
 ```sh
 bash scripts/check-tla.sh
 ```
 
-The script downloads the official TLA+ tools version 1.8.0, verifies its pinned
-SHA-256 checksum, and runs exhaustive TLC checks with one worker and a 1 GiB
-heap. It then generates fresh retry observations and runs the Rust conformance
-test. The jar and model-checker output stay under the ignored `target/tla`
-directory. A failed invariant, conformance mismatch, or tool error exits
+The script verifies the vendored TLA+ tools JAR's pinned SHA-256 checksum and
+runs exhaustive TLC checks with one worker and a 1 GiB heap. It then generates
+fresh retry observations and runs the Rust conformance test. Model-checker output
+stays under the ignored `target/tla` directory.
+A failed invariant, conformance mismatch, or tool error exits
 unsuccessfully. Docker is not required. The `model-check` CI job runs this same
 command independently of emulator checks.
+
+### Tool provenance
+
+`tools/tla/tla2tools-1.8.0.jar` contains the official upstream build
+`2026.12.06.053005` from commit
+`ee917f66ce5cd75fe18845f5fdd9aa0dbdf41e9c`, originally downloaded from
+`https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar`.
+Its SHA-256 is
+`28db9aefb82351b746c3d87cfab58a9c82ae704ebcc9ee7544b79e68462d6f1b`.
+Upstream replaces that release asset, so the exact bytes are checked into this
+repository instead of being downloaded during checks. The upstream MIT license
+is in `tools/tla/LICENSE`; bundled dependency notices remain inside the JAR.
+Updating TLC requires replacing the JAR, recording its provenance here, updating
+the runner's checksum, and rerunning all formal checks.
 
 ## Retry and cancellation
 
